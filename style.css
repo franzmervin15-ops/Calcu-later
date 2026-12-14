@@ -103,3 +103,37 @@ button:focus-visible {
 .zero {
     grid-column: span 2;
 }
+
+.history-panel {
+    min-height: 420px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: rgba(22, 33, 62, 0.82);
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.history-header button {
+    min-height: auto;
+    padding: 7px 10px;
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 14px;
+}
+
+#historyList {
+    list-style: none;
+}
+
+#historyList li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 15px;
+}
