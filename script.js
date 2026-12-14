@@ -79,3 +79,19 @@ function evaluateExpression(expression) {
     if (!Number.isFinite(result)) throw new Error("Invalid calculation");
     return result;
 }
+
+function calculate() {
+    if (!display.value) return;
+
+    try {
+        const expression = display.value;
+        const result = evaluateExpression(expression);
+        display.value = String(Number.isInteger(result) ? result : Number(result.toFixed(10)));
+        history.unshift({ expression, result: display.value });
+        history = history.slice(0, 10);
+        localStorage.setItem("calcuLaterHistory", JSON.stringify(history));
+        renderHistory();
+    } catch {
+        display.value = "Error";
+    }
+}
