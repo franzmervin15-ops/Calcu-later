@@ -137,3 +137,43 @@ button:focus-visible {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 15px;
 }
+
+body.light-theme {
+    color-scheme: light;
+    background: #dfe7f5;
+    color: #16213e;
+}
+
+body.light-theme .calculator,
+body.light-theme .history-panel,
+body.light-theme .theme-toggle {
+    background: #fff;
+}
+
+body.light-theme .history-panel,
+body.light-theme .history-header button {
+    border-color: rgba(22, 33, 62, 0.14);
+}
+
+body.light-theme #historyList li {
+    border-bottom-color: rgba(22, 33, 62, 0.10);
+}
+
+@media (max-width: 620px) {
+    body {
+        align-content: start;
+        padding: 16px;
+    }
+
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .app-header {
+        grid-column: 1;
+    }
+
+    .history-panel {
+        min-height: 180px;
+    }
+}
