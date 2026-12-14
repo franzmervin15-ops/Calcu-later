@@ -22,8 +22,8 @@
         <input type="text" id="display" readonly aria-live="polite" aria-label="Calculator display">
 
         <div class="buttons">
-            <button onclick="clearDisplay()" class="operator">AC</button>
-            <button onclick="deleteLast()" class="operator">DEL</button>
+            <button type="button" onclick="clearDisplay()" class="operator" aria-label="All clear">AC</button>
+            <button type="button" onclick="deleteLast()" class="operator" aria-label="Delete last character">DEL</button>
             <button onclick="appendValue('/')" class="operator">÷</button>
             <button onclick="appendValue('*')" class="operator">×</button>
 
