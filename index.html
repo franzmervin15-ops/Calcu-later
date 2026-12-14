@@ -19,31 +19,32 @@
         </header>
 
         <section class="calculator" aria-label="Calculator">
-        <input type="text" id="display" readonly aria-live="polite" aria-label="Calculator display">
+            <input type="text" id="display" readonly aria-live="polite" aria-label="Calculator display">
 
-        <div class="buttons">
+            <div class="buttons">
             <button type="button" onclick="clearDisplay()" class="operator" aria-label="All clear">AC</button>
             <button type="button" onclick="deleteLast()" class="operator" aria-label="Delete last character">DEL</button>
-            <button onclick="appendValue('/')" class="operator">÷</button>
-            <button onclick="appendValue('*')" class="operator">×</button>
+            <button type="button" onclick="appendValue('/')" class="operator" aria-label="Divide">÷</button>
+            <button type="button" onclick="appendValue('*')" class="operator" aria-label="Multiply">×</button>
 
-            <button onclick="appendValue('7')">7</button>
-            <button onclick="appendValue('8')">8</button>
-            <button onclick="appendValue('9')">9</button>
-            <button onclick="appendValue('-')" class="operator">−</button>
+            <button type="button" onclick="appendValue('7')">7</button>
+            <button type="button" onclick="appendValue('8')">8</button>
+            <button type="button" onclick="appendValue('9')">9</button>
+            <button type="button" onclick="appendValue('-')" class="operator" aria-label="Subtract">−</button>
 
-            <button onclick="appendValue('4')">4</button>
-            <button onclick="appendValue('5')">5</button>
-            <button onclick="appendValue('6')">6</button>
-            <button onclick="appendValue('+')" class="operator">+</button>
+            <button type="button" onclick="appendValue('4')">4</button>
+            <button type="button" onclick="appendValue('5')">5</button>
+            <button type="button" onclick="appendValue('6')">6</button>
+            <button type="button" onclick="appendValue('+')" class="operator" aria-label="Add">+</button>
 
-            <button onclick="appendValue('1')">1</button>
-            <button onclick="appendValue('2')">2</button>
-            <button onclick="appendValue('3')">3</button>
-            <button onclick="calculate()" class="equal">=</button>
+            <button type="button" onclick="appendValue('1')">1</button>
+            <button type="button" onclick="appendValue('2')">2</button>
+            <button type="button" onclick="appendValue('3')">3</button>
+            <button type="button" onclick="calculate()" class="equal" aria-label="Calculate">=</button>
 
-            <button onclick="appendValue('0')" class="zero">0</button>
-            <button onclick="appendValue('.')">.</button>
+            <button type="button" onclick="appendValue('0')" class="zero">0</button>
+            <button type="button" onclick="appendValue('.')">.</button>
+            </div>
             </section>
 
             <aside class="history-panel" aria-label="Calculation history">
@@ -54,8 +55,6 @@
                 <ul id="historyList"></ul>
             </aside>
         </main>
-    </div>
-
     <script src="script.js"></script>
 </body>
 </html>
