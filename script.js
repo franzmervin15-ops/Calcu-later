@@ -108,3 +108,21 @@ document.addEventListener("keydown", (event) => {
         clearDisplay();
     }
 });
+
+function renderHistory() {
+    historyList.replaceChildren();
+
+    history.forEach((item) => {
+        const entry = document.createElement("li");
+        entry.textContent = `${item.expression} = ${item.result}`;
+        historyList.appendChild(entry);
+    });
+}
+
+clearHistoryButton.addEventListener("click", () => {
+    history = [];
+    localStorage.removeItem("calcuLaterHistory");
+    renderHistory();
+});
+
+renderHistory();
