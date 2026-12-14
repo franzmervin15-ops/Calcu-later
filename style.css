@@ -87,3 +87,19 @@ button:focus-visible {
     outline: 3px solid #6ea8fe;
     outline-offset: 2px;
 }
+
+.operator {
+    background: #0f3460;
+    color: #fff;
+}
+
+.equal {
+    grid-row: span 2;
+    min-height: 126px;
+    background: #e94560;
+    color: #fff;
+}
+
+.zero {
+    grid-column: span 2;
+}
