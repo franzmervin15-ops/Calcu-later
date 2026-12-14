@@ -20,3 +20,62 @@ function clearDisplay() {
 function deleteLast() {
     display.value = display.value.slice(0, -1);
 }
+
+function evaluateExpression(expression) {
+    if (!/^[0-9+\-*/.() ]+$/.test(expression)) {
+        throw new Error("Invalid input");
+    }
+
+    let index = 0;
+
+    function parseNumber() {
+        const match = expression.slice(index).match(/^(?:\d+\.?\d*|\.\d+)/);
+        if (!match) throw new Error("Invalid number");
+        index += match[0].length;
+        return Number(match[0]);
+    }
+
+    function parseFactor() {
+        if (expression[index] === "+") {
+            index += 1;
+            return parseFactor();
+        }
+        if (expression[index] === "-") {
+            index += 1;
+            return -parseFactor();
+        }
+        if (expression[index] === "(") {
+            index += 1;
+            const value = parseExpression();
+            if (expression[index] !== ")") throw new Error("Missing parenthesis");
+            index += 1;
+            return value;
+        }
+        return parseNumber();
+    }
+
+    function parseTerm() {
+        let value = parseFactor();
+        while (expression[index] === "*" || expression[index] === "/") {
+            const operator = expression[index++];
+            const next = parseFactor();
+            value = operator === "*" ? value * next : value / next;
+        }
+        return value;
+    }
+
+    function parseExpression() {
+        let value = parseTerm();
+        while (expression[index] === "+" || expression[index] === "-") {
+            const operator = expression[index++];
+            const next = parseTerm();
+            value = operator === "+" ? value + next : value - next;
+        }
+        return value;
+    }
+
+    const result = parseExpression();
+    if (index !== expression.length) throw new Error("Invalid expression");
+    if (!Number.isFinite(result)) throw new Error("Invalid calculation");
+    return result;
+}
