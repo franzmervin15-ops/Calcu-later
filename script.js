@@ -91,6 +91,17 @@ function calculate() {
         history = history.slice(0, 10);
         localStorage.setItem("calcuLaterHistory", JSON.stringify(history));
         renderHistory();
+
+        const savedTheme = localStorage.getItem("calcuLaterTheme");
+        if (savedTheme === "light") {
+            document.body.classList.add("light-theme");
+        }
+
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+            const theme = document.body.classList.contains("light-theme") ? "light" : "dark";
+            localStorage.setItem("calcuLaterTheme", theme);
+        });
     } catch {
         display.value = "Error";
     }
