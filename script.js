@@ -28,7 +28,12 @@ function evaluateExpression(expression) {
 
     let index = 0;
 
+    function skipWhitespace() {
+        while (/\s/.test(expression[index])) index += 1;
+    }
+
     function parseNumber() {
+        skipWhitespace();
         const match = expression.slice(index).match(/^(?:\d+\.?\d*|\.\d+)/);
         if (!match) throw new Error("Invalid number");
         index += match[0].length;
@@ -36,6 +41,7 @@ function evaluateExpression(expression) {
     }
 
     function parseFactor() {
+        skipWhitespace();
         if (expression[index] === "+") {
             index += 1;
             return parseFactor();
@@ -47,6 +53,7 @@ function evaluateExpression(expression) {
         if (expression[index] === "(") {
             index += 1;
             const value = parseExpression();
+            skipWhitespace();
             if (expression[index] !== ")") throw new Error("Missing parenthesis");
             index += 1;
             return value;
@@ -55,6 +62,7 @@ function evaluateExpression(expression) {
     }
 
     function parseTerm() {
+        skipWhitespace();
         let value = parseFactor();
         while (expression[index] === "*" || expression[index] === "/") {
             const operator = expression[index++];
@@ -65,6 +73,7 @@ function evaluateExpression(expression) {
     }
 
     function parseExpression() {
+        skipWhitespace();
         let value = parseTerm();
         while (expression[index] === "+" || expression[index] === "-") {
             const operator = expression[index++];
@@ -75,6 +84,7 @@ function evaluateExpression(expression) {
     }
 
     const result = parseExpression();
+    skipWhitespace();
     if (index !== expression.length) throw new Error("Invalid expression");
     if (!Number.isFinite(result)) throw new Error("Invalid calculation");
     return result;
@@ -91,17 +101,6 @@ function calculate() {
         history = history.slice(0, 10);
         localStorage.setItem("calcuLaterHistory", JSON.stringify(history));
         renderHistory();
-
-        const savedTheme = localStorage.getItem("calcuLaterTheme");
-        if (savedTheme === "light") {
-            document.body.classList.add("light-theme");
-        }
-
-        themeToggle.addEventListener("click", () => {
-            document.body.classList.toggle("light-theme");
-            const theme = document.body.classList.contains("light-theme") ? "light" : "dark";
-            localStorage.setItem("calcuLaterTheme", theme);
-        });
     } catch {
         display.value = "Error";
     }
@@ -134,6 +133,17 @@ clearHistoryButton.addEventListener("click", () => {
     history = [];
     localStorage.removeItem("calcuLaterHistory");
     renderHistory();
+
+    const savedTheme = localStorage.getItem("calcuLaterTheme");
+    if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+    }
+
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
+        const theme = document.body.classList.contains("light-theme") ? "light" : "dark";
+        localStorage.setItem("calcuLaterTheme", theme);
+    });
 });
 
 renderHistory();
