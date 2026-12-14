@@ -95,3 +95,16 @@ function calculate() {
         display.value = "Error";
     }
 }
+
+document.addEventListener("keydown", (event) => {
+    if (/^[0-9.+\-*/()]$/.test(event.key)) {
+        appendValue(event.key);
+    } else if (event.key === "Enter" || event.key === "=") {
+        event.preventDefault();
+        calculate();
+    } else if (event.key === "Backspace") {
+        deleteLast();
+    } else if (event.key === "Escape") {
+        clearDisplay();
+    }
+});
